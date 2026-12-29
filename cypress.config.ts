@@ -8,9 +8,10 @@ const dotenvPlugin = require('cypress-dotenv');
 async function setupNodeEvents(on: Cypress.PluginEvents, config: Cypress.PluginConfigOptions) {
   await addCucumberPreprocessorPlugin(on, config);
 
-  // cypress-dotenv loads the dotenv file into process.env; BASE_URL becomes Cypress' native baseUrl
+  // baseUrl precedence: --config baseUrl / cypress.config > BASE_URL (cypress-dotenv loads the dotenv file) > demo site.
+  // The template falls back to a public page so it runs green without any configuration.
   const _config = dotenvPlugin(config);
-  _config.baseUrl = process.env.BASE_URL;
+  _config.baseUrl = _config.baseUrl || process.env.BASE_URL || 'https://example.cypress.io';
 
   on(
     'file:preprocessor',

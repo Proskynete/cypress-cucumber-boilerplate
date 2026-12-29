@@ -6,7 +6,7 @@ When('I visit my website', () => {
   cy.goToWebsite();
 });
 
-Then('I can find my name {string}', (text: string) => {
+Then('I can find the text {string}', (text: string) => {
   const regex = new RegExp(text);
   cy.findByText(regex).should('be.visible');
 });
