@@ -27,5 +27,5 @@
 import '@testing-library/cypress/add-commands';
 
 Cypress.Commands.add('goToWebsite', () => {
-  cy.visit(`${Cypress.env('baseUrl')}`);
+  cy.visit('/');
 });

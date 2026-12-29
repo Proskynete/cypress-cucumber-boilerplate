@@ -8,15 +8,17 @@
     "url": "https://eduardoalvarez.dev"
   },
   "license": "GPL-3.0",
+  "engines": {
+    "node": ">=26.0.0"
+  },
   "scripts": {
     "start:open": "cypress open",
-    "start:create-json": "cat jsonlogs/messages.ndjson | cucumber-json-formatter > cucumber-report.json",
-    "start:report": "npm run start:create-json && node ./generate-report-config.js",
+    "start:report": "node ./generate-report-config.js",
     "start": "cypress run",
     "poststart": "npm run start:report",
     "lint": "eslint --ext .ts .",
     "lint:fix": "npm run lint -- --fix",
-    "prepare": "husky install"
+    "prepare": "husky"
   },
   "keywords": [
     "e2e",
@@ -34,27 +36,34 @@
     "typescript"
   ],
   "dependencies": {
-    "@badeball/cypress-cucumber-preprocessor": "^12.0.0",
-    "@cucumber/pretty-formatter": "^1.0.0",
-    "@cypress/webpack-preprocessor": "^5.12.0",
-    "@testing-library/cypress": "^8.0.3",
-    "cypress": "^10.4.0",
-    "cypress-dotenv": "^2.0.0",
-    "cypress-eslint-preprocessor": "^1.2.2",
-    "dotenv": "^16.0.1",
-    "multiple-cucumber-html-reporter": "^1.21.6"
+    "@badeball/cypress-cucumber-preprocessor": "^28.0.1",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.8",
+    "@testing-library/cypress": "^10.1.3",
+    "cypress": "^16.7.0",
+    "cypress-dotenv": "^3.0.1",
+    "dotenv": "^17.4.2",
+    "esbuild": "^0.28.2",
+    "multiple-cucumber-html-reporter": "^4.8.0"
   },
   "devDependencies": {
-    "@types/testing-library__cypress": "^5.0.9",
-    "@typescript-eslint/eslint-plugin": "^5.32.0",
-    "@typescript-eslint/parser": "^5.32.0",
-    "eslint": "^8.21.0",
+    "@types/node": "^26.6.12",
+    "@typescript-eslint/eslint-plugin": "^8.79.0",
+    "@typescript-eslint/parser": "^8.79.0",
+    "eslint": "^8.57.1",
     "eslint-config-airbnb-base": "^15.0.0",
-    "eslint-config-prettier": "^8.5.0",
-    "eslint-plugin-cypress": "^2.12.1",
-    "eslint-plugin-import": "^2.26.0",
-    "husky": "^8.0.1",
-    "ts-loader": "^9.3.1",
-    "typescript": "^4.7.4"
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-cypress": "^3.6.0",
+    "eslint-plugin-import": "^2.32.0",
+    "husky": "^9.1.7",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "@badeball/cypress-cucumber-preprocessor": {
+      "minimatch": "^11.0.30",
+      "semver": "^7.8.6"
+    }
+  },
+  "allowScripts": {
+    "cypress": true
   }
 }

@@ -1,49 +1,21 @@
 import { defineConfig } from 'cypress';
-import * as webpack from '@cypress/webpack-preprocessor';
+import createBundler from '@bahmutov/cypress-esbuild-preprocessor';
 import { addCucumberPreprocessorPlugin } from '@badeball/cypress-cucumber-preprocessor';
+import { createEsbuildPlugin } from '@badeball/cypress-cucumber-preprocessor/esbuild';
 
 const dotenvPlugin = require('cypress-dotenv');
-const cypressEslint = require('cypress-eslint-preprocessor');
 
 async function setupNodeEvents(on: Cypress.PluginEvents, config: Cypress.PluginConfigOptions) {
   await addCucumberPreprocessorPlugin(on, config);
 
+  // cypress-dotenv loads the dotenv file into process.env; BASE_URL becomes Cypress' native baseUrl
   const _config = dotenvPlugin(config);
-  _config.env = {
-    baseUrl: process.env.BASE_URL
-  };
+  _config.baseUrl = process.env.BASE_URL;
 
-  on('file:preprocessor', cypressEslint());
   on(
     'file:preprocessor',
-    webpack({
-      webpackOptions: {
-        resolve: {
-          extensions: ['.ts', '.js']
-        },
-        module: {
-          rules: [
-            {
-              test: /\.ts$/,
-              exclude: [/node_modules/],
-              use: [
-                {
-                  loader: 'ts-loader'
-                }
-              ]
-            },
-            {
-              test: /\.feature$/,
-              use: [
-                {
-                  loader: '@badeball/cypress-cucumber-preprocessor/webpack',
-                  options: _config
-                }
-              ]
-            }
-          ]
-        }
-      }
+    createBundler({
+      plugins: [createEsbuildPlugin(_config)]
     })
   );
 

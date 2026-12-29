@@ -1,12 +1,7 @@
 {
   "json": {
     "enabled": true,
-    "output": "jsonlogs/log.json",
-    "formater": "cucumber-json-formatter"
-  },
-  "messages": {
-    "enabled": true,
-    "output": "jsonlogs/messages.ndjson"
+    "output": "jsonlogs/log.json"
   },
   "stepDefinitions": [
     "[filepath]/**/*.{js,ts}",
