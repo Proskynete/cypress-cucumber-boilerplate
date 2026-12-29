@@ -7,6 +7,5 @@ When('I visit my website', () => {
 });
 
 Then('I can find the text {string}', (text: string) => {
-  const regex = new RegExp(text);
-  cy.findByText(regex).should('be.visible');
+  cy.findByText(text).should('be.visible');
 });
